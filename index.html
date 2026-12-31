@@ -18,27 +18,21 @@ button,textarea,input{font:inherit;color:inherit}button{min-height:44px;cursor:p
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-.top{background:var(--drape);color:#fff;padding-block:24px 0}
+.top{background:#fff;color:#10292c;padding-block:24px 0;text-align:center}
 .top .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;align-items:end}
 h1{font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:400}
 .lab text{font:500 20px "Noto Sans TC",sans-serif;fill:#9fb0b0}.phasebar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding-block:16px 0}.phasebar .mute{font-size:15px}@media(max-width:600px){.lab{display:none}}
 .top svg{display:block;width:100%;max-width:800px;height:auto;margin:auto}
 .st{cursor:pointer}.st circle{fill:#fff;stroke:#0a3b40;stroke-width:5}.st text{font:900 34px "Noto Sans TC",sans-serif;text-anchor:middle;fill:#0a3b40}
 .st.now circle{fill:var(--nerve)}.st.done circle{fill:#0a3b40;stroke:var(--nerve)}.st.done text{fill:var(--nerve)}
-.stops{background:#0a454a;color:#fff}.stops .in{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-inline:0}
+.stops{background:#1f3a5f;color:#fff}.stops .in{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-inline:0}
 .stops button{background:none;border:0;border-radius:0;color:#fff;text-align:start;padding:12px 16px;line-height:1.35;border-top:5px solid transparent}
 .stops button[aria-current=true]{background:var(--bg);color:var(--ink);border-color:var(--nerve)}
 .stops small{display:block;font-size:14px;opacity:.85}.stops b{font-size:17px}.stops button:disabled{opacity:.55;cursor:default}
 @media(max-width:600px){.stops .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <header class="top"><div class="in"><h1>麻前自我練習地圖</h1><p>自我練習：依序完成以下步驟，完成後再互打麻藥並記錄分數，課後會再 recall 一次</p></div>
-<svg viewBox="30 30 400 320" role="img" aria-label="下顎骨側面示意圖（依比例），標示下牙槽神經（IAN）的位置"><title>下顎骨與 IAN 位置示意（依比例）</title>
-<path d="M48 70Q60 46 90 48Q112 52 116 80L118 118L140 92Q150 84 166 88Q178 92 176 104L205 255L400 258Q418 262 418 285L412 318Q405 336 380 336L230 334Q160 335 110 330Q80 326 70 300Q58 220 64 160Q66 120 50 100Q40 84 48 70Z" fill="#efe6df" stroke="#5b5f60" stroke-width="3" stroke-linejoin="round"/>
-<g fill="#ffffff" stroke="#5b5f60" stroke-width="2.5"><rect x="220" y="222" width="20" height="34" rx="6"/><rect x="242" y="222" width="20" height="34" rx="6"/><rect x="264" y="222" width="20" height="34" rx="6"/><rect x="286" y="222" width="20" height="34" rx="6"/><rect x="308" y="222" width="20" height="34" rx="6"/><rect x="330" y="222" width="20" height="34" rx="6"/><rect x="352" y="222" width="20" height="34" rx="6"/><rect x="374" y="222" width="20" height="34" rx="6"/></g>
-<path d="M110 190Q140 270 200 286L300 292" fill="none" stroke="#8a9494" stroke-width="3.5" stroke-dasharray="9 6" stroke-linecap="round"/>
-<circle cx="110" cy="190" r="4.5" fill="#8a9494"/><circle cx="300" cy="292" r="5" fill="#8a9494"/>
-<text x="250" y="318" text-anchor="middle" style="fill:#5d6a6b;font-size:15px;font-weight:700">IAN</text>
-</svg></header></header>
+<img src="head-syringe.jpg" alt="頭骨與麻槍示意圖" style="display:block;margin:16px auto 0;width:min(100%,320px);border-radius:12px"></header>
 <nav class="stops" aria-label="關卡"><div class="in" id="stops"></div></nav>
 <style>
 main{padding-block:32px 48px}.lv{display:grid;gap:18px}.part{border-top:2px solid var(--ink);padding-top:16px;margin-top:12px;display:grid;gap:12px}
@@ -85,7 +79,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px}
 <div class="part"><h3>A. 你會怎麼做？</h3><div id="qs"></div><p class="msg" id="m3a" role="status"></p></div>
 <div class="part"><h3>B. 丟到正確的地方</h3><p>先點一樣物品，再點要放的容器。</p><div class="pick" id="items"></div><div class="bins" id="bins"></div><p class="msg" id="m3" role="status"></p></div></section>
 
-<section class="lv" id="L6" hidden><h2>五關都完成了</h2><div class="card"><p id="sum"></p><label for="who">學號或代碼</label><input id="who" autocomplete="off"><button class="go" id="copy">複製完成紀錄</button><p id="cm" role="status"></p></div><p>把紀錄交給老師，經老師現場確認後才能開始互打。前測與後測各自獨立記錄，請依老師指示選擇模式。</p></section>
+<section class="lv" id="L6" hidden><h2>五關都完成了</h2><div class="card"><p id="sum"></p><label for="who">學號或代碼</label><input id="who" autocomplete="off"><button class="go" id="copy">複製完成紀錄</button> <button class="go" id="send">送出成績到表單</button><p id="cm" role="status"></p></div><p>把紀錄交給老師，經老師現場確認後才能開始互打。前測與後測各自獨立記錄，請依老師指示選擇模式。</p></section>
 </main>
 <footer class="in"><div class="btns"><button class="alt" id="demo">老師預覽：開放全部關卡</button><button class="alt" id="reset">清除我的進度</button></div><p class="mute" style="margin-top:12px">進度只存在這台裝置的瀏覽器。內容依課程檢核表編寫，供課前自學，不能取代老師現場指導。</p></footer>
 <script>
@@ -158,7 +152,7 @@ function draw(){
  say('m4',done(4)?'第四關通過。':'',done(4)?'ok':'');
  if(done(5))say('m3','第五關通過。','ok');
  const sc=scores();$('sum').textContent=done(6)?'模式：'+PH[ph]+'。完成時間：'+s.when+'。各關分數：無菌操作 '+sc.l1+'、組裝麻藥 '+sc.l2+'、口述與區域 '+sc.l3+'、MR 人頭模型 '+sc.l4+'、丟棄污染物 '+sc.l5+'，第一次選錯 '+sc.err+' 次，總分 '+sc.tot+'。':'預覽中：五關尚未全部完成。';
- $('copy').disabled=!done(6);if($('who').value!==s.who)$('who').value=s.who;
+ $('copy').disabled=!done(6);$('send').disabled=!done(6);if($('who').value!==s.who)$('who').value=s.who;
  $('demo').textContent=s.demo?'關閉老師預覽':'老師預覽：開放全部關卡';
  save();
 }
@@ -174,6 +168,8 @@ $('chk').onclick=()=>{const left=AREA.filter((_,i)=>!s.area[i]).length;if(left){
  const w=AREA.filter((a,i)=>s.area[i]!=a[1]);s.areaOk=!w.length;draw();if(w.length)say('m2b',testing()?'還有 '+w.length+' 個部位需要重選。':'再想想：'+w.map(a=>a[0]).join('、'),'bad')};
 document.querySelectorAll('.st').forEach(g=>g.onclick=()=>go(+g.dataset.go));
 $('who').oninput=e=>{s.who=e.target.value;save()};
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSehKLtDW3kGvz4_VUTruWYtoNr5nFheauSFjNebYj0S7udhqw/viewform?usp=pp_url',ENT={who:'1672331042',stage:'473018301',l1:'676205852',l2:'1779577252',l3:'1311221282',l4:'1405632092',l5:'2102051641',tot:'793290555',when:'1532811093'};
+$('send').onclick=()=>{const c=scores(),v={who:s.who||'未填',stage:PH[ph],l1:c.l1,l2:c.l2,l3:c.l3,l4:c.l4,l5:c.l5,tot:c.tot,when:s.when||new Date().toLocaleString('zh-TW',{hour12:false})};const q=Object.keys(ENT).map(k=>'entry.'+ENT[k]+'='+encodeURIComponent(v[k])).join('&');window.open(FORM+'&'+q,'_blank','noopener')};
 $('copy').onclick=async()=>{const c=scores(),t=['學號或代碼','階段','無菌操作','組裝麻藥','口述與區域','MR模型','丟棄污染物','總分','完成時間'].join('\t')+'\n'+[s.who||'未填',PH[ph],c.l1,c.l2,c.l3,c.l4,c.l5,c.tot,s.when].join('\t');try{await navigator.clipboard.writeText(t);$('cm').textContent='已複製，可直接貼到 Excel。'}catch{$('cm').textContent=t}};
 $('demo').onclick=()=>{s.demo=!s.demo;if(!open(s.at))s.at=1;draw()};
 let arm=0;$('reset').onclick=e=>{if(!arm){arm=1;e.target.textContent='再按一次確認清除';setTimeout(()=>{arm=0;e.target.textContent='清除我的進度'},4000);return}arm=0;e.target.textContent='清除我的進度';s=blank();sel=null;for(const i of['m0','m0b','m1','m2b','m3a','m3','m4'])say(i,'');draw()};
