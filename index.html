@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><title>麻前自我練習地圖</title>
 <meta name="claude:search" content="牙科學生互打麻藥前的闖關訓練地圖。學生依序完成四關：無菌操作、麻藥組裝、口述下齒槽神經阻斷麻醉與分辨麻醉區域、正確丟棄污染物，全部通過後取得完成紀錄。畫面是含上下顎骨的側面圖，黃色三叉神經下頜支是路線。也可稱為麻醉職前訓練、闖關遊戲、IANB 自學模組。">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="copyright" content="© 中山醫學大學牙醫學系 陳怡孜 製作，版權所有"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0a2023);--ink:light-dark(#10292c,#eaf3f1);--mute:light-dark(#4b6366,#a9c0bf);--line:light-dark(#c9d6d5,#2b4a4d);--soft:light-dark(#eef4f3,#12303400);--drape:#0e5a60;--nerve:#ffd02e;--coral:light-dark(#c93a29,#ff8d7d);--good:light-dark(#0e6b5c,#6fdcc4)}
@@ -57,6 +57,12 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px}
 </style>
 <div class="in phasebar"><span class="mute">模式</span><div id="phase"></div></div>
 <main class="in">
+<section class="part" id="reading"><h2>臨床操作前必要閱讀項目</h2><p>開始練習前，請先完整觀看以下影片：</p><ol>
+<li><a href="https://www.youtube.com/watch?v=kCAp3QXPSxo" target="_blank" rel="noopener">四年級臨床前須知 Ver.2.0</a></li>
+<li><a href="https://www.youtube.com/watch?v=5KYMSctrab4" target="_blank" rel="noopener">Dental Syringe</a></li>
+<li><a href="https://www.youtube.com/watch?v=tkbJOcTPnWU" target="_blank" rel="noopener">下顎阻斷麻醉 Ver 2.0</a></li>
+<li><a href="https://www.youtube.com/watch?v=gKkmwv45vec" target="_blank" rel="noopener">口腔麻醉測試-以下顎阻斷麻醉為例</a></li>
+</ol></section>
 <section class="lv" id="L1"><h2>第一關　無菌操作</h2><p>針要進到組織深處，開始前先把污染擋在外面。</p>
 <div class="part"><h3>A. 依正確順序點選步驟</h3><ol class="seq" id="seq0"></ol><div class="pick" id="steps0"></div><p class="msg" id="m0" role="status"></p></div>
 <div class="part"><h3>B. 這樣還能繼續用嗎？</h3><div id="clean"></div><p class="msg" id="m0b" role="status"></p></div></section>
@@ -81,7 +87,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px}
 
 <section class="lv" id="L6" hidden><h2>五關都完成了</h2><div class="card"><p id="sum"></p><label for="who">學號或代碼</label><input id="who" autocomplete="off"><label for="mail">Email（前測、後測寄成績用）</label><input id="mail" type="email" autocomplete="email" placeholder="name@example.com"><button class="go" id="copy">複製完成紀錄</button> <button class="go" id="send">送出成績到表單</button><p id="cm" role="status"></p></div><p>把紀錄交給老師，經老師現場確認後才能開始互打。前測與後測各自獨立記錄，請依老師指示選擇模式。</p></section>
 </main>
-<footer class="in"><div class="btns"><button class="alt" id="demo">老師預覽：開放全部關卡</button><button class="alt" id="reset">清除我的進度</button></div><p class="mute" style="margin-top:12px">進度只存在這台裝置的瀏覽器。內容依課程檢核表編寫，供課前自學，不能取代老師現場指導。</p></footer>
+<footer class="in"><div class="btns"><button class="alt" id="demo">老師預覽：開放全部關卡</button><button class="alt" id="reset">清除我的進度</button></div><p class="mute" style="margin-top:12px">© 中山醫學大學牙醫學系 陳怡孜 製作，版權所有。未經同意請勿轉載、改作或用於商業用途。</p><p class="mute">進度只存在這台裝置的瀏覽器。內容依課程檢核表編寫，供課前自學，不能取代老師現場指導。</p></footer>
 <script>
 {
 const $=i=>document.getElementById(i),E=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
