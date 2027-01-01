@@ -168,8 +168,8 @@ $('chk').onclick=()=>{const left=AREA.filter((_,i)=>!s.area[i]).length;if(left){
  const w=AREA.filter((a,i)=>s.area[i]!=a[1]);s.areaOk=!w.length;draw();if(w.length)say('m2b',testing()?'還有 '+w.length+' 個部位需要重選。':'再想想：'+w.map(a=>a[0]).join('、'),'bad')};
 document.querySelectorAll('.st').forEach(g=>g.onclick=()=>go(+g.dataset.go));
 $('who').oninput=e=>{s.who=e.target.value;save()};
-const FORM='https://docs.google.com/forms/d/e/1FAIpQLSehKLtDW3kGvz4_VUTruWYtoNr5nFheauSFjNebYj0S7udhqw/viewform?usp=pp_url',ENT={who:'1672331042',stage:'473018301',l1:'676205852',l2:'1779577252',l3:'1311221282',l4:'1405632092',l5:'2102051641',tot:'793290555',when:'1532811093'};
-$('send').onclick=()=>{const c=scores(),v={who:s.who||'未填',stage:PH[ph],l1:c.l1,l2:c.l2,l3:c.l3,l4:c.l4,l5:c.l5,tot:c.tot,when:s.when||new Date().toLocaleString('zh-TW',{hour12:false})};const q=Object.keys(ENT).map(k=>'entry.'+ENT[k]+'='+encodeURIComponent(v[k])).join('&');window.open(FORM+'&'+q,'_blank','noopener')};
+const SCRIPT='https://script.google.com/macros/s/AKfycbxIy8b5H1EMlNg9ZDjRu2G1qzJB3UXCp6_z1XP2F8yLBYP2R-Qtn22YOX4aCJnBZoBA5Q/exec';
+$('send').onclick=async()=>{const c=scores(),b=$('send');const body=new URLSearchParams({who:s.who||'未填',stage:PH[ph],l1:c.l1,l2:c.l2,l3:c.l3,l4:c.l4,l5:c.l5,tot:c.tot,when:s.when||new Date().toLocaleString('zh-TW',{hour12:false})});b.disabled=true;try{await fetch(SCRIPT,{method:'POST',mode:'no-cors',body});b.textContent='已送出 ✓';}catch(err){b.disabled=false;alert('送出失敗，請檢查網路後再試');}};
 $('copy').onclick=async()=>{const c=scores(),t=['學號或代碼','階段','無菌操作','組裝麻藥','口述與區域','MR模型','丟棄污染物','總分','完成時間'].join('\t')+'\n'+[s.who||'未填',PH[ph],c.l1,c.l2,c.l3,c.l4,c.l5,c.tot,s.when].join('\t');try{await navigator.clipboard.writeText(t);$('cm').textContent='已複製，可直接貼到 Excel。'}catch{$('cm').textContent=t}};
 $('demo').onclick=()=>{s.demo=!s.demo;if(!open(s.at))s.at=1;draw()};
 let arm=0;$('reset').onclick=e=>{if(!arm){arm=1;e.target.textContent='再按一次確認清除';setTimeout(()=>{arm=0;e.target.textContent='清除我的進度'},4000);return}arm=0;e.target.textContent='清除我的進度';s=blank();sel=null;for(const i of['m0','m0b','m1','m2b','m3a','m3','m4'])say(i,'');draw()};
