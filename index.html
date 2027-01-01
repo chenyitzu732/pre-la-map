@@ -66,14 +66,14 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px}
 <div class="part"><h3>B. 實際安裝，交給 AI 辨識</h3><p class="note" id="ainote">雛形階段：AI 辨識模組還沒有接上。請先依現場檢查的結果，自己填入四個關鍵項目。</p>
 <div id="crit"></div><p class="msg" id="m1b" role="status"></p></div></section>
 
-<section class="lv" id="L3" hidden><h2>第三關　口述下齒槽神經阻斷麻醉</h2><p>不看講義，把整個流程從觸診說到打完，就像在跟老師口試。</p>
+<section class="lv" id="L3" hidden><h2>第三關　口述下齒槽神經阻斷麻醉</h2><p>把整個流程從觸診說到打完，就像在跟老師口試。</p>
 <div class="part"><h3>A. 說出步驟</h3><textarea id="talk" aria-label="口述內容" placeholder="例如：我先用非慣用手摸到……"></textarea>
 <div class="btns"><button class="alt" id="mic" hidden>開始錄音</button><button class="go" id="quick">快速檢查</button><button class="alt" id="ai" hidden>請 AI 老師講評</button></div>
-<p class="mute">快速檢查只看有沒有提到重點，無法判斷句子是否說對。標示「關鍵」的項目一定要說到，全部至少 9 項才通過。</p>
+<p class="mute">按「開始錄音」開始說話，說完再按一次「停止錄音」。辨識出的文字會加到上面的框裡，可以直接修改；也可以用手機鍵盤的麥克風輸入。</p><p class="mute">快速檢查只看有沒有提到重點，無法判斷句子是否說對。標示「關鍵」的項目一定要說到，全部至少 9 項才通過。</p>
 <p class="msg" id="m2" role="status"></p><ul class="rub" id="rub"></ul></div>
 <div class="part"><h3>B. 分辨麻醉區域</h3><p>打完同側的下齒槽神經和舌神經後，每個部位是由哪一條神經負責？</p><div id="area"></div><div class="btns"><button class="go" id="chk">核對答案</button></div><p class="msg" id="m2b" role="status"></p></div></section>
 
-<section class="lv" id="L4" hidden><h2>第四關　MR 人頭模型操作</h2><p>在 MR 人頭模型上操作一次下齒槽神經阻斷麻醉，依檢核表逐項自評。</p><div class="part"><img src="mr-head.jpg" alt="人頭模型與麻槍示意圖" style="width:min(100%,300px);background:#fff;border-radius:12px;padding:8px;justify-self:start"><h3>A. 依檢核表逐項判斷</h3><p class="note">雛形階段：MR 模組還沒有接上，目前由學生依檢核表自評。</p><div id="mr"></div><p class="msg" id="m4" role="status"></p></div></section>
+<section class="lv" id="L4" hidden><h2>第四關　MR 人頭模型操作</h2><p>在 MR 人頭模型上操作一次下齒槽神經阻斷麻醉，依檢核表逐項自評。</p><div class="part"><img src="mr-head.jpg" alt="人頭模型與麻槍示意圖" style="width:min(100%,300px);background:#fff;border-radius:12px;padding:8px;justify-self:start"><h3>A. 依檢核表逐項判斷</h3><p class="note">雛形階段：MR 模組還沒有接上，目前由學生依檢核表自評。</p><div id="mr"></div><div id="mq"></div><p class="msg" id="m4" role="status"></p></div></section>
 <section class="lv" id="L5" hidden><h2>第五關　丟棄污染物</h2><p>打完麻藥，針扎最容易發生在收拾的時候。</p>
 <div class="part"><h3>尖銳物回收盒</h3><p>用過的針頭、玻璃藥瓶與手術刀片，皆屬於「廢尖銳器具」，必須統一投入防穿刺、可密封的專用「尖銳物收集盒」。不可以用手去壓或折斷針頭，收集盒的更換依院內規定處理。</p><img src="sharps-bins.png" alt="各種尺寸的黃色尖銳物回收盒，附生物危害標示" style="width:min(100%,380px);background:#fff;border-radius:12px"></div>
 <div class="part"><h3>A. 你會怎麼做？</h3><div id="qs"></div><p class="msg" id="m3a" role="status"></p></div>
@@ -89,11 +89,11 @@ const rnd=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.
 const STEPS=['把 piston 往後拉','放入 cartridge：rubber stopper 朝 piston，金屬蓋端朝針頭','把 harpoon 穩定嵌入 rubber stopper','回拉測試：確認 rubber stopper 跟著退','裝上針頭，垂直鎖緊','移除針帽','排氣，確認麻藥流通'];
 const WHY=['先後拉 piston，才放得進 cartridge。','下一步要放入 cartridge。','cartridge 放好後，要先讓 harpoon 嵌入。','harpoon 要先確認卡緊，否則之後無法回抽。','回拉測試通過後才上針。','針頭鎖緊後才移除針帽。','最後一步是排氣。'];
 const MIX=rnd([3,0,5,1,6,4,2]);
-const ASE=['檢查滅菌包：包裝完整、沒有潮濕，指示劑已變色','戴上口罩與護目鏡','執行手部衛生','打開器械包，取出新的針頭','打開器械包後，先完成麻槍組裝（第二關）','組裝完成後，戴上檢診手套','檢查泡鑷罐：蓋子完整，無菌鑷浸在消毒液中','取出無菌鑷，夾取優碘棉球，鑷尖不碰罐口','以優碘棉球由注射點向外環狀消毒，待乾燥','放回無菌鑷，蓋好泡鑷罐'];
-const AWHY=['先確認器械真的可以用。','臉部防護要在洗手之前戴好，之後就不再碰臉。','手部衛生要在碰器械之前完成。','器械包要先打開，才能取出器械。','麻槍組裝完成後，才戴檢診手套。','手套戴好後，才能碰無菌物品。','先確認泡鑷罐的蓋子與消毒液，再取用無菌鑷。','無菌鑷只夾取棉球，鑷尖不碰罐口與手套。','優碘棉球要由注射點向外環狀消毒，不能來回擦。','無菌鑷用完後放回罐中，蓋好罐蓋。'];
-const AMIX=rnd([7,2,9,0,5,8,1,6,3,4]);
-const CLEAN=[['滅菌包外袋有水漬',1,'潮濕的滅菌包視為已污染。'],['麻槍已滅菌，包裝完整乾燥',0,'包裝完整乾燥、指示劑合格就可以用。'],['針尖不小心碰到檯面',1,'針尖碰到任何非無菌表面都要換新針。'],['戴著手套去拿手機',1,'手套已污染，要脫掉、手部衛生後換新手套。'],['上一位同學打剩的半管麻藥',1,'針頭和麻藥管只能給一位病人使用。'],['全新、針帽還沒打開的針頭',0,'未開封的新針可以使用。'],['無菌鑷的尖端碰到泡鑷罐罐口',1,'罐口不算無菌區，無菌鑷碰到罐口就已污染，要更換，不能放回罐中。'],['夾棉球時，無菌鑷碰到三合一器械盤',1,'無菌鑷碰到器械盤等非無菌表面，就已污染，要更換，不能放回罐中。']];
-const CRIT=['Cartridge 方向正確','Harpoon 確實嵌入','上針前完成回拉測試','Barrel 開窗朝向操作者'];
+const ASE=['檢查滅菌包（包裝完整、沒有潮濕，指示劑已變色），並戴上口罩與護目鏡','執行手部衛生','打開器械包，取新的針頭','完成麻槍組裝','組裝完成後，檢查泡鑷罐：無菌鑷乾燥放在罐中','確認優碘棉球罐子上標示的期限正確','無菌鑷夾緊，鑷尖不碰罐口，向上取出','打開蓋子，夾取適量棉球後，距離20公分高度放下到器械盤，蓋子蓋回','無菌鑷夾緊，放回泡鑷罐中','調整患者操作姿勢和燈','戴上檢診手套','以優碘棉球由注射點向外環狀消毒，待乾燥'];
+const AWHY=['先確認器械真的可以用；臉部防護要在洗手之前戴好，之後就不再碰臉。','手部衛生要在碰器械之前完成。','器械包要先打開，才能取出器械。','麻槍組裝完成後，才處理泡鑷罐與棉球。','無菌鑷要保持乾燥放在罐中。','先確認優碘棉球的期限，過期就不能用。','無菌鑷只夾取棉球，鑷尖不碰罐口。','棉球取用後要馬上蓋好罐蓋，避免受汙染。','無菌鑷夾緊放回罐中，不能碰到罐子外面。','姿勢與燈光要先調好，再開始操作。','手套要在調整好姿勢與燈之後才戴。','優碘棉球要由注射點向外環狀消毒，不能來回擦。'];
+const AMIX=rnd([11,1,8,0,4,7,6,3,2,5,10,9]);
+const CLEAN=[['滅菌包外袋有水漬',1,'潮濕的滅菌包視為已污染。'],['麻槍已滅菌，包裝完整乾燥',0,'包裝完整乾燥、指示劑合格就可以用。'],['針尖不小心碰到檯面',1,'針尖碰到任何非無菌表面都要換新針。'],['上一位同學打剩的半管麻藥',1,'針頭和麻藥管只能給一位病人使用。'],['全新、針帽還沒打開的針頭',0,'未開封的新針可以使用。'],['無菌鑷的尖端碰到泡鑷罐罐口',1,'罐口不算無菌區，無菌鑷碰到罐口就已污染，要更換，不能放回罐中。'],['夾棉球時，無菌鑷碰到三合一器械盤',1,'無菌鑷碰到器械盤等非無菌表面，就已污染，要更換，不能放回罐中。']];
+const CRIT=['Cartridge 方向正確','Harpoon 確實嵌入','Barrel 開窗朝向操作者'];
 const R=[
 ['觸診內斜脊並繃緊黏膜',0,[/內斜|oblique|觸診|摸到/i,/繃緊|拉緊|撐開|拉開/],'用非慣用手摸到 internal oblique ridge，並把黏膜繃緊。'],
 ['從對側小臼齒方向進針',1,[/對側/,/小臼齒|premolar/i],'麻槍起始位置在對側小臼齒之間。'],
@@ -109,8 +109,8 @@ const R=[
 const AREA=[['同側下顎牙齒的牙髓','I'],['同側舌頭前 2/3 的一般感覺','L'],['同側下唇與下巴的皮膚、黏膜','I'],['同側下顎臼齒的頰側牙齦','N'],['口底黏膜','L'],['同側下顎內側（舌側）牙齦','L'],['同側上顎臼齒','N'],['同側下顎的牙周組織與骨頭','I']];
 const ANS={I:'下齒槽神經',L:'舌神經',N:'都不是'};
 const QS=[['打完後，針帽要怎麼套回去？',['單手 scoop technique','一手拿針帽、一手拿麻槍套回'],'用單手 scoop，另一隻手不靠近針尖。'],
-['針頭卸下後，尾端的小蓋子要蓋回去嗎？',['不蓋，直接丟棄','蓋回去再丟'],'尾端也是尖的，蓋回去容易針扎。'],
-['要換第二管麻藥，先做什麼？',['先卸下針頭，再換 cartridge','針頭留著，直接換 cartridge'],'一定要先卸下針頭，才能更換 cartridge。']];
+['針頭卸下後，尾端的小蓋子要蓋回去嗎？',['不蓋，直接丟棄','蓋回去再丟'],'尾端也是尖的，蓋回去容易針扎。'],];
+const MQ=['要換第二管麻藥，先做什麼？',['先卸下針頭，再換 cartridge','針頭留著，直接換 cartridge'],'一定要先卸下針頭，才能更換 cartridge。'],MQF=Math.random()<0.5;
 const ITEMS=[['用過的針頭（已單手回套並卸下）',0],['用過的麻藥管',0],['沾血的紗布',1],['沾血的手套',1],['沒有污染的外包裝',2],['麻槍本體',3]];
 const BINS=[['尖銳物收集筒','#b3261e'],['感染性垃圾桶','#a4460c'],['一般垃圾桶','#46565a'],['回收器械，送消毒滅菌','#1d5f86']];
 const KEY='pre-la-map-v2',OLD='pre-la-map-v1',PH={pre:'前測',post:'後測'},blank=()=>({at:1,demo:false,ase:[],miss0:0,cl:{},seq:[],miss:0,crit:{},talk:'',rub:null,by:'',area:{},areaOk:false,q:{},put:{},miss3:0,mr:{},first:{},firstRub:null,who:'',when:''});
@@ -119,14 +119,14 @@ const testing=()=>true;
 const fc=(k,ok)=>{s.first=s.first||{};if(!(k in s.first))s.first[k]=ok?1:0};
 const save=()=>{S[ph]=s;try{localStorage.setItem(KEY,JSON.stringify({ph,S}))}catch{}};
 function setPh(p){save();ph=p;s=S[p];sel=null;draw()}
-const MRI=[["觸診內斜脊，麻槍針位在對側小臼齒方向",1],["進針至接觸骨頭後稍微退回",1],["注射前回抽，無血才注射",1],["注射後退針，針頭直接丟棄，不回蓋",0]];
+const MRI=[["觸診內斜脊，麻槍針位在對側小臼齒方向",1],["進針至接觸骨頭後稍微退回",1],["注射前回抽，無血才注射",1]];
 const need=9,rubOk=()=>!!s.rub&&s.rub.filter(x=>x.ok).length>=need&&R.every((r,i)=>!r[1]||s.rub[i].ok);
-const done=n=>n==1?s.ase.length==ASE.length&&CLEAN.every((c,i)=>s.cl[i]===c[1]):n==2?s.seq.length==7&&CRIT.every((_,i)=>s.crit[i]===1):n==3?rubOk()&&s.areaOk:n==4?MRI.every((r,i)=>!r[1]||s.mr[i]===1):n==5?QS.every((_,i)=>s.q[i]===0)&&ITEMS.every((_,i)=>s.put[i]===1):n==6?done(1)&&done(2)&&done(3)&&done(4)&&done(5):false;
+const done=n=>n==1?s.ase.length==ASE.length&&CLEAN.every((c,i)=>s.cl[i]===c[1]):n==2?s.seq.length==7&&CRIT.every((_,i)=>s.crit[i]===1):n==3?rubOk()&&s.areaOk:n==4?MRI.every((r,i)=>!r[1]||s.mr[i]===1)&&s.mrq===0:n==5?QS.every((_,i)=>s.q[i]===0)&&ITEMS.every((_,i)=>s.put[i]===1):n==6?done(1)&&done(2)&&done(3)&&done(4)&&done(5):false;
 const open=n=>s.demo||n==1||Array.from({length:n-1},(_,i)=>i+1).every(done);
 const say=(id,t,c='')=>{$(id).textContent=t;$(id).className='msg '+c};
 const seg=(opts,cur,fn)=>E('div',{className:'seg'},...opts.map(([v,t])=>{const b=E('button',{type:'button',textContent:t,onclick:()=>fn(v)});b.setAttribute('aria-pressed',cur===v);return b}));
 function go(n){if(!open(n))return;s.at=n;draw()}
-const FLIP=QS.map(()=>Math.random()<0.5),ANSO=rnd(Object.entries(ANS)),BO=rnd([0,1,2,3]),IO=rnd([0,1,2,3,4,5]),MRO=rnd([0,1,2,3]);
+const FLIP=QS.map(()=>Math.random()<0.5),ANSO=rnd(Object.entries(ANS)),BO=rnd([0,1,2,3]),IO=rnd([0,1,2,3,4,5]),MRO=rnd([0,1,2]);
 function draw(){
  if(!open(s.at))s.at=1;if(!done(6))s.when='';else if(!s.when)s.when=new Date().toLocaleString('zh-TW',{dateStyle:'medium',timeStyle:'short'});
  const T=['','無菌操作','組裝麻藥','口述與區域','MR 人頭模型','丟棄污染物','完成'];
@@ -148,6 +148,7 @@ function draw(){
  $('qs').replaceChildren(...QS.map((q,i)=>E('div',{className:'row'},E('span',{textContent:q[0]}),seg((FLIP[i]?[[1,q[1][1]],[0,q[1][0]]]:[[0,q[1][0]],[1,q[1][1]]]),s.q[i],v=>{s.q[i]=v;fc('q'+i,!v);draw();say('m3a',(v?'再想想。':'正確。')+(testing()?'':q[2]),v?'bad':'ok')}))));
  $('items').replaceChildren(...IO.map(i=>{const t=ITEMS[i];if(s.put[i])return '';const b=E('button',{textContent:t[0],onclick:()=>{sel=i;draw();say('m3','要放到哪裡？')}});b.setAttribute('aria-pressed',sel===i);return b}));
  $('bins').replaceChildren(...BO.map(k=>{const b=BINS[k];const e=E('button',{onclick:()=>drop(k)},E('b',{textContent:b[0]}),E('ul',{},...ITEMS.filter((t,i)=>s.put[i]&&t[1]==k).map(t=>E('li',{textContent:t[0]}))));e.style.background=b[1];return e}));
+  $('mq').replaceChildren(E('div',{className:'row'},E('span',{textContent:MQ[0]}),seg(MQF?[[1,MQ[1][1]],[0,MQ[1][0]]]:[[0,MQ[1][0]],[1,MQ[1][1]]],s.mrq,v=>{s.mrq=v;fc('mrq',v===0);draw();say('m4',(v===0?'正確。':'再想想。')+(testing()?'':MQ[2]),v===0?'ok':'bad')})));
  $('mr').replaceChildren(...MRO.map(i=>{const t=MRI[i];return E('div',{className:'row'},E('span',{textContent:t[0]+(t[1]?'（關鍵）':'')}),seg([[1,'通過'],[0,'未通過']],s.mr[i],v=>{s.mr[i]=v;fc('mr'+i,v===1);draw()}))}));
  say('m4',done(4)?'第四關通過。':'',done(4)?'ok':'');
  if(done(5))say('m3','第五關通過。','ok');
@@ -179,7 +180,12 @@ function boot(d){let o=d;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch
  s=S[ph];draw()}
 window.claude?.hot?.snapshot?.(()=>({ph,S}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
-(async()=>{const d=await window.claude?.use?.('dictation');if(!d)return;const m=$('mic');let on=false;m.hidden=false;
+function webSpeech(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const m=$('mic');if(!SR)return;const r=new SR();r.lang='zh-TW';r.continuous=true;r.interimResults=false;let on=false;m.hidden=false;
+ r.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)t+=e.results[i][0].transcript;if(t){s.talk+=(s.talk&&!/\s$/.test(s.talk)?' ':'')+t;s.rub=null;draw()}};
+ r.onend=()=>{if(on){try{r.start()}catch{}}};
+ r.onerror=e=>{if(e.error==='no-speech')return;on=false;m.textContent='開始錄音';say('m2',e.error==='not-allowed'?'麥克風權限被拒絕，請在瀏覽器設定中允許麥克風，或改用打字。':'語音輸入暫時無法使用，請改用打字。','bad')};
+ m.onclick=()=>{if(on){on=false;r.stop();m.textContent='開始錄音';return}on=true;m.textContent='停止錄音';try{r.start()}catch{}}}
+(async()=>{const d=await window.claude?.use?.('dictation');if(!d){webSpeech();return}const m=$('mic');let on=false;m.hidden=false;
  d.onFinal(({text})=>{s.talk+=(s.talk&&!/\s$/.test(s.talk)?' ':'')+text;s.rub=null;draw()});
  d.onPartial(({text})=>{if(on)say('m2','聽到：'+text)});
  d.onState(({state})=>{on=state=='listening';m.textContent=on?'停止錄音':'開始錄音';if(!on)draw()});
