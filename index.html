@@ -79,7 +79,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px}
 <div class="part"><h3>A. 你會怎麼做？</h3><div id="qs"></div><p class="msg" id="m3a" role="status"></p></div>
 <div class="part"><h3>B. 丟到正確的地方</h3><p>先點一樣物品，再點要放的容器。</p><div class="pick" id="items"></div><div class="bins" id="bins"></div><p class="msg" id="m3" role="status"></p></div></section>
 
-<section class="lv" id="L6" hidden><h2>五關都完成了</h2><div class="card"><p id="sum"></p><label for="who">學號或代碼</label><input id="who" autocomplete="off"><button class="go" id="copy">複製完成紀錄</button> <button class="go" id="send">送出成績到表單</button><p id="cm" role="status"></p></div><p>把紀錄交給老師，經老師現場確認後才能開始互打。前測與後測各自獨立記錄，請依老師指示選擇模式。</p></section>
+<section class="lv" id="L6" hidden><h2>五關都完成了</h2><div class="card"><p id="sum"></p><label for="who">學號或代碼</label><input id="who" autocomplete="off"><label for="mail">Email（前測、後測寄成績用）</label><input id="mail" type="email" autocomplete="email" placeholder="name@example.com"><button class="go" id="copy">複製完成紀錄</button> <button class="go" id="send">送出成績到表單</button><p id="cm" role="status"></p></div><p>把紀錄交給老師，經老師現場確認後才能開始互打。練習、前測與後測都會記錄分數，三者各自獨立，請依老師指示選擇模式。</p></section>
 </main>
 <footer class="in"><div class="btns"><button class="alt" id="demo">老師預覽：開放全部關卡</button><button class="alt" id="reset">清除我的進度</button></div><p class="mute" style="margin-top:12px">進度只存在這台裝置的瀏覽器。內容依課程檢核表編寫，供課前自學，不能取代老師現場指導。</p></footer>
 <script>
@@ -169,7 +169,7 @@ $('chk').onclick=()=>{const left=AREA.filter((_,i)=>!s.area[i]).length;if(left){
 document.querySelectorAll('.st').forEach(g=>g.onclick=()=>go(+g.dataset.go));
 $('who').oninput=e=>{s.who=e.target.value;save()};
 const SCRIPT='https://script.google.com/macros/s/AKfycbxIy8b5H1EMlNg9ZDjRu2G1qzJB3UXCp6_z1XP2F8yLBYP2R-Qtn22YOX4aCJnBZoBA5Q/exec';
-$('send').onclick=async()=>{const c=scores(),b=$('send');const body=new URLSearchParams({who:s.who||'未填',stage:PH[ph],l1:c.l1,l2:c.l2,l3:c.l3,l4:c.l4,l5:c.l5,tot:c.tot,when:s.when||new Date().toLocaleString('zh-TW',{hour12:false})});b.disabled=true;try{await fetch(SCRIPT,{method:'POST',mode:'no-cors',body});b.textContent='已送出 ✓';}catch(err){b.disabled=false;alert('送出失敗，請檢查網路後再試');}};
+$('send').onclick=async()=>{const c=scores(),b=$('send'),mail=$('mail').value.trim();if(ph!=='practice'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){alert('請填寫正確的 Email，前測與後測會寄成績到這個信箱');return}const body=new URLSearchParams({who:s.who||'未填',email:mail,stage:PH[ph],l1:c.l1,l2:c.l2,l3:c.l3,l4:c.l4,l5:c.l5,tot:c.tot,when:s.when||new Date().toLocaleString('zh-TW',{hour12:false})});b.disabled=true;try{await fetch(SCRIPT,{method:'POST',mode:'no-cors',body});b.textContent='已送出 ✓';}catch(err){b.disabled=false;alert('送出失敗，請檢查網路後再試');}};
 $('copy').onclick=async()=>{const c=scores(),t=['學號或代碼','階段','無菌操作','組裝麻藥','口述與區域','MR模型','丟棄污染物','總分','完成時間'].join('\t')+'\n'+[s.who||'未填',PH[ph],c.l1,c.l2,c.l3,c.l4,c.l5,c.tot,s.when].join('\t');try{await navigator.clipboard.writeText(t);$('cm').textContent='已複製，可直接貼到 Excel。'}catch{$('cm').textContent=t}};
 $('demo').onclick=()=>{s.demo=!s.demo;if(!open(s.at))s.at=1;draw()};
 let arm=0;$('reset').onclick=e=>{if(!arm){arm=1;e.target.textContent='再按一次確認清除';setTimeout(()=>{arm=0;e.target.textContent='清除我的進度'},4000);return}arm=0;e.target.textContent='清除我的進度';s=blank();sel=null;for(const i of['m0','m0b','m1','m2b','m3a','m3','m4'])say(i,'');draw()};
