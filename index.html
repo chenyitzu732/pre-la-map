@@ -31,7 +31,7 @@ h1{font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:400}
 .stops small{display:block;font-size:14px;opacity:.85}.stops b{font-size:17px}.stops button:disabled{opacity:.55;cursor:default}
 @media(max-width:600px){.stops .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<header class="top"><div class="in"><h1>麻前自我練習地圖</h1><p>自我練習：依序完成以下步驟，完成後再互打麻藥並記錄分數，課後會再 recall 一次</p></div>
+<header class="top"><div class="in"><h1>麻前自我練習地圖</h1><p>依序完成以下步驟，完成後再互打麻藥並記錄分數，課後會再 recall 一次</p></div>
 <img src="head-syringe.jpg" alt="頭骨與麻槍示意圖" style="display:block;margin:16px auto 0;width:min(100%,320px);border-radius:12px"></header>
 <nav class="stops" aria-label="關卡"><div class="in" id="stops"></div></nav>
 <style>
@@ -79,7 +79,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px}
 <div class="part"><h3>A. 你會怎麼做？</h3><div id="qs"></div><p class="msg" id="m3a" role="status"></p></div>
 <div class="part"><h3>B. 丟到正確的地方</h3><p>先點一樣物品，再點要放的容器。</p><div class="pick" id="items"></div><div class="bins" id="bins"></div><p class="msg" id="m3" role="status"></p></div></section>
 
-<section class="lv" id="L6" hidden><h2>五關都完成了</h2><div class="card"><p id="sum"></p><label for="who">學號或代碼</label><input id="who" autocomplete="off"><label for="mail">Email（前測、後測寄成績用）</label><input id="mail" type="email" autocomplete="email" placeholder="name@example.com"><button class="go" id="copy">複製完成紀錄</button> <button class="go" id="send">送出成績到表單</button><p id="cm" role="status"></p></div><p>把紀錄交給老師，經老師現場確認後才能開始互打。練習、前測與後測都會記錄分數，三者各自獨立，請依老師指示選擇模式。</p></section>
+<section class="lv" id="L6" hidden><h2>五關都完成了</h2><div class="card"><p id="sum"></p><label for="who">學號或代碼</label><input id="who" autocomplete="off"><label for="mail">Email（前測、後測寄成績用）</label><input id="mail" type="email" autocomplete="email" placeholder="name@example.com"><button class="go" id="copy">複製完成紀錄</button> <button class="go" id="send">送出成績到表單</button><p id="cm" role="status"></p></div><p>把紀錄交給老師，經老師現場確認後才能開始互打。前測與後測各自獨立記錄，請依老師指示選擇模式。</p></section>
 </main>
 <footer class="in"><div class="btns"><button class="alt" id="demo">老師預覽：開放全部關卡</button><button class="alt" id="reset">清除我的進度</button></div><p class="mute" style="margin-top:12px">進度只存在這台裝置的瀏覽器。內容依課程檢核表編寫，供課前自學，不能取代老師現場指導。</p></footer>
 <script>
@@ -113,9 +113,9 @@ const QS=[['打完後，針帽要怎麼套回去？',['單手 scoop technique','
 ['要換第二管麻藥，先做什麼？',['先卸下針頭，再換 cartridge','針頭留著，直接換 cartridge'],'一定要先卸下針頭，才能更換 cartridge。']];
 const ITEMS=[['用過的針頭（已單手回套並卸下）',0],['用過的麻藥管',0],['沾血的紗布',1],['沾血的手套',1],['沒有污染的外包裝',2],['麻槍本體',3]];
 const BINS=[['尖銳物收集筒','#b3261e'],['感染性垃圾桶','#a4460c'],['一般垃圾桶','#46565a'],['回收器械，送消毒滅菌','#1d5f86']];
-const KEY='pre-la-map-v2',OLD='pre-la-map-v1',PH={practice:'練習',pre:'前測',post:'後測'},blank=()=>({at:1,demo:false,ase:[],miss0:0,cl:{},seq:[],miss:0,crit:{},talk:'',rub:null,by:'',area:{},areaOk:false,q:{},put:{},miss3:0,mr:{},first:{},firstRub:null,who:'',when:''});
-let ph='practice',S={practice:blank(),pre:blank(),post:blank()},s=S[ph],sel=null;
-const testing=()=>ph!=='practice';
+const KEY='pre-la-map-v2',OLD='pre-la-map-v1',PH={pre:'前測',post:'後測'},blank=()=>({at:1,demo:false,ase:[],miss0:0,cl:{},seq:[],miss:0,crit:{},talk:'',rub:null,by:'',area:{},areaOk:false,q:{},put:{},miss3:0,mr:{},first:{},firstRub:null,who:'',when:''});
+let ph='pre',S={pre:blank(),post:blank()},s=S[ph],sel=null;
+const testing=()=>true;
 const fc=(k,ok)=>{s.first=s.first||{};if(!(k in s.first))s.first[k]=ok?1:0};
 const save=()=>{S[ph]=s;try{localStorage.setItem(KEY,JSON.stringify({ph,S}))}catch{}};
 function setPh(p){save();ph=p;s=S[p];sel=null;draw()}
@@ -133,7 +133,7 @@ function draw(){
  $('stops').replaceChildren(...[1,2,3,4,5,6].map(n=>{const b=E('button',{disabled:!open(n),onclick:()=>go(n)},E('small',{textContent:n<6?'第 '+n+' 關':'終點'}),E('b',{textContent:T[n]}),E('small',{textContent:done(n)?'已通過':open(n)?'進行中':'未開放'}));b.setAttribute('aria-current',s.at==n);return b}));
  document.querySelectorAll('.st').forEach(g=>{const n=+g.dataset.go;g.setAttribute('class','st'+(done(n)?' done':s.at==n?' now':''))});
  for(const n of[1,2,3,4,5,6])$('L'+n).hidden=s.at!=n;
- $('phase').replaceChildren(seg([['practice','練習'],['pre','前測'],['post','後測']],ph,setPh));
+ $('phase').replaceChildren(seg([['pre','前測'],['post','後測']],ph,setPh));
  if(testing())$('ai').hidden=true;
  order('seq','steps','m1',STEPS,WHY,MIX,s.seq,'seq');order('seq0','steps0','m0',ASE,AWHY,AMIX,s.ase,'ase');
  $('clean').replaceChildren(...CLEAN.map((c,i)=>E('div',{className:'row'},E('span',{textContent:c[0]}),seg([[0,'可以用'],[1,'要更換']],s.cl[i],v=>{s.cl[i]=v;fc('cl'+i,v===c[1]);draw();say('m0b',(v===c[1]?'正確。':'再想想。')+(testing()?'':c[2])+(done(1)?'第一關通過。':''),v===c[1]?'ok':'bad')}))));
@@ -169,13 +169,13 @@ $('chk').onclick=()=>{const left=AREA.filter((_,i)=>!s.area[i]).length;if(left){
 document.querySelectorAll('.st').forEach(g=>g.onclick=()=>go(+g.dataset.go));
 $('who').oninput=e=>{s.who=e.target.value;save()};
 const SCRIPT='https://script.google.com/macros/s/AKfycbxIy8b5H1EMlNg9ZDjRu2G1qzJB3UXCp6_z1XP2F8yLBYP2R-Qtn22YOX4aCJnBZoBA5Q/exec';
-$('send').onclick=async()=>{const c=scores(),b=$('send'),mail=$('mail').value.trim();if(ph!=='practice'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){alert('請填寫正確的 Email，前測與後測會寄成績到這個信箱');return}const body=new URLSearchParams({who:s.who||'未填',email:mail,stage:PH[ph],l1:c.l1,l2:c.l2,l3:c.l3,l4:c.l4,l5:c.l5,tot:c.tot,when:s.when||new Date().toLocaleString('zh-TW',{hour12:false})});b.disabled=true;try{await fetch(SCRIPT,{method:'POST',mode:'no-cors',body});b.textContent='已送出 ✓';}catch(err){b.disabled=false;alert('送出失敗，請檢查網路後再試');}};
+$('send').onclick=async()=>{const c=scores(),b=$('send'),mail=$('mail').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){alert('請填寫正確的 Email，成績會寄到這個信箱');return}const body=new URLSearchParams({who:s.who||'未填',email:mail,stage:PH[ph],l1:c.l1,l2:c.l2,l3:c.l3,l4:c.l4,l5:c.l5,tot:c.tot,when:s.when||new Date().toLocaleString('zh-TW',{hour12:false})});b.disabled=true;try{await fetch(SCRIPT,{method:'POST',mode:'no-cors',body});b.textContent='已送出 ✓';}catch(err){b.disabled=false;alert('送出失敗，請檢查網路後再試');}};
 $('copy').onclick=async()=>{const c=scores(),t=['學號或代碼','階段','無菌操作','組裝麻藥','口述與區域','MR模型','丟棄污染物','總分','完成時間'].join('\t')+'\n'+[s.who||'未填',PH[ph],c.l1,c.l2,c.l3,c.l4,c.l5,c.tot,s.when].join('\t');try{await navigator.clipboard.writeText(t);$('cm').textContent='已複製，可直接貼到 Excel。'}catch{$('cm').textContent=t}};
 $('demo').onclick=()=>{s.demo=!s.demo;if(!open(s.at))s.at=1;draw()};
 let arm=0;$('reset').onclick=e=>{if(!arm){arm=1;e.target.textContent='再按一次確認清除';setTimeout(()=>{arm=0;e.target.textContent='清除我的進度'},4000);return}arm=0;e.target.textContent='清除我的進度';s=blank();sel=null;for(const i of['m0','m0b','m1','m2b','m3a','m3','m4'])say(i,'');draw()};
 function boot(d){let o=d;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
- if(o&&o.S){ph=PH[o.ph]?o.ph:'practice';for(const k of Object.keys(PH))S[k]={...blank(),...(o.S[k]||{})}}
- else{let v=o&&o.seq?o:null;if(!v){try{v=JSON.parse(localStorage.getItem(OLD))}catch{}}if(v&&v.seq)S.practice={...blank(),...v}}
+ if(o&&o.S){ph=PH[o.ph]?o.ph:'pre';for(const k of Object.keys(PH))S[k]={...blank(),...(o.S[k]||{})}}
+ else{let v=o&&o.seq?o:null;if(!v){try{v=JSON.parse(localStorage.getItem(OLD))}catch{}}if(v&&v.seq)S.pre={...blank(),...v}}
  s=S[ph];draw()}
 window.claude?.hot?.snapshot?.(()=>({ph,S}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
